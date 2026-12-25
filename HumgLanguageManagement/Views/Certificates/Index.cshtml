@@ -1,0 +1,31 @@
+@model IEnumerable<HumgLanguageManagement.Models.CertificateType>
+@{ ViewData["Title"] = "Chứng chỉ"; }
+<h2>Loại chứng chỉ ngoại ngữ</h2>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Tìm theo mã hoặc tên chứng chỉ" /></div>
+    <div class="col-md-6"><button class="btn btn-primary">Tìm kiếm</button> <a asp-action="Index" class="btn btn-secondary">Xóa lọc</a></div>
+</form>
+<a asp-action="Create" class="btn btn-success mb-3">Thêm chứng chỉ</a>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Mã</th><th>Tên</th><th>Thang điểm tối đa</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr><td>@c.Code</td><td>@c.Name</td><td>@c.MaxScore</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">Sửa</a>
+            <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('CẢNH BÁO: Xóa chứng chỉ có thể ảnh hưởng đến chuẩn đầu ra liên quan; nếu đang có kết quả thi, dữ liệu sẽ không được xóa. Bạn có chắc muốn tiếp tục?')">
+                <button class="btn btn-sm btn-danger">Xóa</button>
+            </form>
+        </td></tr>
+    }
+    </tbody>
+</table>

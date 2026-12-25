@@ -1,0 +1,76 @@
+@model IEnumerable<HumgLanguageManagement.Models.ResultRow>
+@{
+    ViewData["Title"] = "Kết quả thi ngoại ngữ";
+}
+<h2>Kết quả thi ngoại ngữ - HUMG</h2>
+<div class="row mb-3">
+    <div class="col-md-3"><div class="alert alert-primary">Tổng kết quả: <strong>@ViewBag.Total</strong></div></div>
+    <div class="col-md-3"><div class="alert alert-success">Đạt chuẩn: <strong>@ViewBag.Passed</strong></div></div>
+    <div class="col-md-3"><div class="alert alert-danger">Chưa đạt: <strong>@ViewBag.Failed</strong></div></div>
+    <div class="col-md-3"><div class="alert alert-warning">Chưa có chuẩn: <strong>@ViewBag.NoStandard</strong></div></div>
+</div>
+<div class="alert alert-info">Tỷ lệ đạt (chỉ tính kết quả có chuẩn): <strong>@ViewBag.Rate%</strong></div>
+@if (!string.IsNullOrEmpty(ViewBag.DateRangeError))
+{
+    <div class="alert alert-danger">@ViewBag.DateRangeError</div>
+}
+@if (ViewBag.CertificateStatistics != null)
+{
+    <h4>Thống kê theo chứng chỉ</h4>
+    <table class="table table-sm table-bordered mb-4">
+        <thead><tr><th>Chứng chỉ</th><th>Tổng</th><th>Đạt</th><th>Chưa đạt</th><th>Chưa có chuẩn</th><th>Tỉ lệ đạt</th></tr></thead>
+        <tbody>
+        @foreach (var item in (IEnumerable<HumgLanguageManagement.Models.CertificateStatistic>)ViewBag.CertificateStatistics)
+        {
+            <tr>
+                <td>@item.CertificateName</td>
+                <td>@item.Total</td>
+                <td>@item.Passed</td>
+                <td>@item.Failed</td>
+                <td>@item.NoStandard</td>
+                <td>@item.Rate%</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3"><input class="form-control" name="search" value="@ViewBag.Search" placeholder="Mã/tên sinh viên" /></div>
+    <div class="col-md-3"><select class="form-select" name="certificateTypeId" asp-items="ViewBag.CertificateTypes"><option value="">-- Tất cả chứng chỉ --</option></select></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="fromDate" value="@ViewBag.FromDate" title="Từ ngày" /></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="toDate" value="@ViewBag.ToDate" title="Đến ngày" /></div>
+    <div class="col-md-2">
+        <select class="form-select" name="status">
+            <option value="">-- Trạng thái --</option>
+            @foreach (var item in (IEnumerable<string>)ViewBag.Statuses)
+            {
+                <option value="@item" selected="@(ViewBag.Status == item)">@item</option>
+            }
+        </select>
+    </div>
+    <div class="col-12"><button class="btn btn-primary">Tìm kiếm</button> <a asp-action="Index" class="btn btn-secondary">Xóa lọc</a> <a asp-action="Create" class="btn btn-success">Thêm kết quả</a></div>
+</form>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Sinh viên</th><th>Chứng chỉ</th><th>Điểm thành phần</th><th>Tổng điểm</th><th>Ngày thi</th><th>Chuẩn</th><th>Trạng thái</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var row in Model)
+    {
+        <tr>
+            <td>@row.Result.Student?.StudentCode - @row.Result.Student?.FullName</td>
+            <td>@row.Result.CertificateType?.Name</td>
+            <td>@row.Result.ComponentScore1 / @row.Result.ComponentScore2</td>
+            <td>@row.Result.TotalScore</td>
+            <td>@row.Result.ExamDate.ToString("dd/MM/yyyy")</td>
+            <td>@(row.Standard?.ToString() ?? "-")</td>
+            <td>@row.Status</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@row.Result.Id" class="btn btn-sm btn-info">Chi tiết</a>
+                <a asp-action="Edit" asp-route-id="@row.Result.Id" class="btn btn-sm btn-warning">Sửa</a>
+                <form asp-action="Delete" asp-route-id="@row.Result.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa kết quả này?')">
+                    <button class="btn btn-sm btn-danger">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

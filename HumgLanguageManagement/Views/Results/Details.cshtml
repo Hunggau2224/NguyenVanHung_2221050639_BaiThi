@@ -1,0 +1,29 @@
+@model HumgLanguageManagement.Models.ExamResult
+@{
+    ViewData["Title"] = "Chi tiết kết quả thi";
+}
+<h2>Chi tiết kết quả thi</h2>
+<dl class="row">
+    <dt class="col-sm-3">Sinh viên</dt>
+    <dd class="col-sm-9">@Model.Student?.StudentCode - @Model.Student?.FullName</dd>
+    <dt class="col-sm-3">Ngành</dt>
+    <dd class="col-sm-9">@Model.Student?.StudyProgram?.Name</dd>
+    <dt class="col-sm-3">Chứng chỉ</dt>
+    <dd class="col-sm-9">@Model.CertificateType?.Name</dd>
+    <dt class="col-sm-3">Điểm thành phần</dt>
+    <dd class="col-sm-9">@Model.ComponentScore1 / @Model.ComponentScore2</dd>
+    <dt class="col-sm-3">Tổng điểm</dt>
+    <dd class="col-sm-9">@Model.TotalScore</dd>
+    <dt class="col-sm-3">Ngày thi</dt>
+    <dd class="col-sm-9">@Model.ExamDate.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Đơn vị cấp</dt>
+    <dd class="col-sm-9">@(Model.IssuingUnit ?? "-")</dd>
+    <dt class="col-sm-3">Đợt thi</dt>
+    <dd class="col-sm-9">@(Model.ExamSession ?? "-")</dd>
+    <dt class="col-sm-3">Điểm chuẩn</dt>
+    <dd class="col-sm-9">@(ViewBag.Standard?.ToString() ?? "-")</dd>
+    <dt class="col-sm-3">Trạng thái</dt>
+    <dd class="col-sm-9">@ViewBag.Status</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+<a asp-action="Index" class="btn btn-secondary">Quay lại</a>
