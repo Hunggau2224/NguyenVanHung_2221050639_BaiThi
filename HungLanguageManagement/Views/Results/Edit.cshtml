@@ -1,0 +1,17 @@
+@model HumgLanguageManagement.Models.ExamResult
+@{ ViewData["Title"] = "Sửa kết quả thi"; }
+<h2>Sửa kết quả thi</h2>
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label class="form-label">Sinh viên</label><select asp-for="StudentId" asp-items="ViewBag.StudentId" class="form-select"></select></div>
+    <div class="mb-3"><label class="form-label">Chứng chỉ</label><select asp-for="CertificateTypeId" asp-items="ViewBag.CertificateTypeId" class="form-select"></select></div>
+    <div class="row">
+        <div class="col mb-3"><label>Điểm thành phần 1</label><input asp-for="ComponentScore1" class="form-control" /></div>
+        <div class="col mb-3"><label>Điểm thành phần 2</label><input asp-for="ComponentScore2" class="form-control" /></div>
+        <div class="col mb-3"><label>Tổng điểm</label><input asp-for="TotalScore" class="form-control" /></div>
+    </div>
+    <div class="mb-3"><label>Ngày thi</label><input asp-for="ExamDate" type="date" class="form-control" /></div>
+    <div class="mb-3"><label>Đơn vị cấp</label><input asp-for="IssuingUnit" class="form-control" /></div>
+    <div class="mb-3"><label>Đợt thi</label><input asp-for="ExamSession" class="form-control" /></div>
+    <button class="btn btn-success">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

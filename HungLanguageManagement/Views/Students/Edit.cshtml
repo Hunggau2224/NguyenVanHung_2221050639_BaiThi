@@ -1,0 +1,12 @@
+@model HumgLanguageManagement.Models.Student
+@{ ViewData["Title"] = "Sửa sinh viên"; }
+<h2>Sửa sinh viên</h2>
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3"><label>Mã sinh viên</label><input asp-for="StudentCode" class="form-control" /></div>
+    <div class="mb-3"><label>Họ tên</label><input asp-for="FullName" class="form-control" /></div>
+    <div class="mb-3"><label>Email</label><input asp-for="Email" class="form-control" /></div>
+    <div class="mb-3"><label>Khóa</label><input asp-for="Cohort" class="form-control" /></div>
+    <div class="mb-3"><label>Ngành</label><select asp-for="StudyProgramId" asp-items="ViewBag.StudyProgramId" class="form-select"></select></div>
+    <button class="btn btn-success">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

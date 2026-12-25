@@ -1,0 +1,15 @@
+@model IEnumerable<HumgLanguageManagement.Models.OutputStandard>
+@{ ViewData["Title"] = "Chuẩn đầu ra"; }
+<h2>Chuẩn đầu ra ngoại ngữ</h2>
+<a asp-action="Create" class="btn btn-success mb-3">Thêm chuẩn</a>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Ngành</th><th>Chứng chỉ</th><th>Điểm chuẩn</th><th>Khóa</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr><td>@s.StudyProgram?.Name</td><td>@s.CertificateType?.Name</td><td>@s.RequiredScore</td><td>@(s.Cohort?.ToString() ?? "Tất cả")</td>
+        <td><a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-warning">Sửa</a>
+        <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa chuẩn này?')"><button class="btn btn-sm btn-danger">Xóa</button></form></td></tr>
+    }
+    </tbody>
+</table>

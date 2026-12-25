@@ -1,0 +1,14 @@
+@model IEnumerable<HumgLanguageManagement.Models.CertificateType>
+@{ ViewData["Title"] = "Chứng chỉ"; }
+<h2>Loại chứng chỉ ngoại ngữ</h2>
+<a asp-action="Create" class="btn btn-success mb-3">Thêm chứng chỉ</a>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Mã</th><th>Tên</th><th>Thang điểm tối đa</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr><td>@c.Code</td><td>@c.Name</td><td>@c.MaxScore</td>
+        <td><form asp-action="Delete" asp-route-id="@c.Id" method="post" onsubmit="return confirm('Xóa chứng chỉ này?')"><button class="btn btn-sm btn-danger">Xóa</button></form></td></tr>
+    }
+    </tbody>
+</table>

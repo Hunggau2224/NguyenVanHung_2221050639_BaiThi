@@ -1,0 +1,9 @@
+@model HumgLanguageManagement.Models.CertificateType
+@{ ViewData["Title"] = "Thêm chứng chỉ"; }
+<h2>Thêm loại chứng chỉ</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3"><label>Mã</label><input asp-for="Code" class="form-control" /></div>
+    <div class="mb-3"><label>Tên</label><input asp-for="Name" class="form-control" /></div>
+    <div class="mb-3"><label>Thang điểm tối đa</label><input asp-for="MaxScore" class="form-control" /></div>
+    <button class="btn btn-success">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

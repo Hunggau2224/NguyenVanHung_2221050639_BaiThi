@@ -1,0 +1,10 @@
+@model HumgLanguageManagement.Models.OutputStandard
+@{ ViewData["Title"] = "Thêm chuẩn đầu ra"; }
+<h2>Thêm chuẩn đầu ra</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3"><label>Ngành</label><select asp-for="StudyProgramId" asp-items="ViewBag.StudyProgramId" class="form-select"></select></div>
+    <div class="mb-3"><label>Chứng chỉ</label><select asp-for="CertificateTypeId" asp-items="ViewBag.CertificateTypeId" class="form-select"></select></div>
+    <div class="mb-3"><label>Điểm chuẩn</label><input asp-for="RequiredScore" class="form-control" /></div>
+    <div class="mb-3"><label>Khóa (để trống nếu áp dụng tất cả)</label><input asp-for="Cohort" class="form-control" /></div>
+    <button class="btn btn-success">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>
